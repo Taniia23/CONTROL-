@@ -1,0 +1,161 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Role {
+  id    Int     @id @default(autoincrement()) @map("id") @unique
+  name  String  @unique @map("nombre")
+  users User[]
+
+  @@map("roles")
+}
+
+model User {
+  id                 Int                   @id @default(autoincrement()) @map("id") @unique
+  username           String                @unique @map("username")
+  nombreCompleto     String?               @map("nombre_completo")
+  codigo             String?               @map("codigo")
+  email              String?               @map("email")
+  password           String                @map("password")
+  eliminado          Boolean               @default(false) @map("eliminado")
+  activo             Boolean               @default(true)  @map("activo")
+  createdAt          DateTime              @default(now()) @map("created_at")
+  updateAt           DateTime              @updatedAt @map("updated_at")
+
+  equipos            Equipos[]
+
+  roleId             Int                   @map("role_id")
+  role               Role                  @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@index([roleId], map: "users_role_id_fkey")
+  @@map("usuarios")
+}
+
+model Equipos {
+  id              Int      @id @default(autoincrement())
+  fecha           String
+  cliente         String
+  movimiento      String
+  codigo          String
+  horometroInicio String
+  horometroFin    String
+  totalHorometro  String
+  ubicacion       String
+  operador        String
+  observacion     String
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+  completo        Boolean  @default(false)
+
+  estatus         String   @default("BORRADOR") // ⬅️ Nuevo campo
+
+  // Relaciones:
+  checklists      ChecklistEquipo[] 
+=======
+
+  // Relaciones:
+  checklists      ChecklistEquipo[] // Un equipo puede tener muchos checklists
+>>>>>>> Stashed changes
+=======
+
+  // Relaciones:
+  checklists      ChecklistEquipo[] // Un equipo puede tener muchos checklists
+>>>>>>> Stashed changes
+=======
+
+  // Relaciones:
+  checklists      ChecklistEquipo[] // Un equipo puede tener muchos checklists
+>>>>>>> Stashed changes
+=======
+
+  // Relaciones:
+  checklists      ChecklistEquipo[] // Un equipo puede tener muchos checklists
+>>>>>>> Stashed changes
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user            User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId          Int?     @map("user_id")
+
+  @@index([fecha], map: "equipos_fecha_idx")
+  @@index([cliente], map: "equipos_cliente_idx")
+  @@index([codigo], map: "equipos_codigo_idx")
+  @@index([operador], map: "equipos_operador_idx")
+  @@index([createdAt], map: "equipos_created_at_idx")
+}
+
+model ChecklistEquipo {
+  id             Int      @id @default(autoincrement())
+  equipoId       Int
+  equipo         Equipos  @relation(fields: [equipoId], references: [id], onDelete: Cascade)
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+  checklist      Json
+  fechaExtintor  DateTime
+  puntuacion     Int
+=======
+  checklist      Json     // JSON del checklist completo
+  fechaExtintor  DateTime
+  puntuacion     Int      // Puntuación del checklist (0-100)
+>>>>>>> Stashed changes
+=======
+  checklist      Json     // JSON del checklist completo
+  fechaExtintor  DateTime
+  puntuacion     Int      // Puntuación del checklist (0-100)
+>>>>>>> Stashed changes
+=======
+  checklist      Json     // JSON del checklist completo
+  fechaExtintor  DateTime
+  puntuacion     Int      // Puntuación del checklist (0-100)
+>>>>>>> Stashed changes
+=======
+  checklist      Json     // JSON del checklist completo
+  fechaExtintor  DateTime
+  puntuacion     Int      // Puntuación del checklist (0-100)
+>>>>>>> Stashed changes
+  requiereAccion Boolean  @default(false)
+  createdAt      DateTime @default(now())
+}
+
+model ReporteEquipo {
+  id          Int      @id @default(autoincrement())
+  fecha       String
+  equipo      String
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+  tipo        String
+=======
+  tipo        String   // Ejemplo: "PREVENTIVO" o "PREVENTIVO,CORRECTIVO"
+>>>>>>> Stashed changes
+=======
+  tipo        String   // Ejemplo: "PREVENTIVO" o "PREVENTIVO,CORRECTIVO"
+>>>>>>> Stashed changes
+=======
+  tipo        String   // Ejemplo: "PREVENTIVO" o "PREVENTIVO,CORRECTIVO"
+>>>>>>> Stashed changes
+=======
+  tipo        String   // Ejemplo: "PREVENTIVO" o "PREVENTIVO,CORRECTIVO"
+>>>>>>> Stashed changes
+  fotoUrl     String?
+  comentarios String?
+  createdAt   DateTime @default(now())
+}
